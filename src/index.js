@@ -91,7 +91,14 @@ export default {
     }
 
     // 2) Already scanned on this device: show the site.
-    if (readCookie(request, COOKIE) === expected) {
+    //    Photos and files requested BY the site's own page are also allowed,
+    //    even if a phone's QR-scanner browser drops the cookie on image
+    //    requests. Browsers mark these "same-origin"; a link opened directly
+    //    or shared to someone else is never marked that way.
+    const fromOwnPage =
+      request.headers.get("Sec-Fetch-Site") === "same-origin" &&
+      request.headers.get("Sec-Fetch-Mode") !== "navigate";
+    if (readCookie(request, COOKIE) === expected || fromOwnPage) {
       return withNoIndex(await env.ASSETS.fetch(request));
     }
 
