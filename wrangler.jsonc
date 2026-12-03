@@ -11,5 +11,7 @@
     "run_worker_first": true,
     "not_found_handling": "404-page"
   },
-  "workers_dev": true
+  "workers_dev": true,
+  // Keep variables set in the Cloudflare dashboard when GitHub pushes redeploy
+  "keep_vars": true
 }
