@@ -59,15 +59,23 @@ function denied() {
 
 export default {
   async fetch(request, env) {
-    const key = env.STACHE_KEY;
-    if (!key) return denied(); // fail closed until the secret is set
-
+    const key = (env.STACHE_KEY || "").trim();
     const url = new URL(request.url);
+
+    // Setup check (reveals nothing secret): is the key configured?
+    if (url.pathname === "/__stache-status") {
+      return new Response(
+        JSON.stringify({ keyConfigured: key.length > 0, keyLength: key.length }),
+        { headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } }
+      );
+    }
+
+    if (!key) return denied(); // fail closed until the secret is set
     const expected = await passFor(key);
 
     // 1) Arrived from the QR code: hand out the pass, then hide the key
     //    by redirecting to the clean address.
-    const given = url.searchParams.get("key");
+    const given = (url.searchParams.get("key") || "").trim() || (url.searchParams.has("key") ? "" : null);
     if (given !== null) {
       if (given !== key) return denied();
       url.searchParams.delete("key");
