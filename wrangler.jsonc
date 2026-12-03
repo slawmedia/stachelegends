@@ -1,9 +1,14 @@
 {
-  // Static site: no Worker script, Cloudflare serves the files in ./public
+  // Static site behind a small gatekeeper (src/index.js).
+  // Only visitors who scanned the QR code (which carries the secret key) get in.
+  // Set the secret in Cloudflare: Worker > Settings > Variables and Secrets > STACHE_KEY
   "name": "stachelegends",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-02",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
     "not_found_handling": "404-page"
   },
   "workers_dev": true
