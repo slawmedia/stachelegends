@@ -98,6 +98,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offse
 .shirt{background:#16100d;border-radius:24px;padding:clamp(24px,4vw,48px);display:grid;place-items:center}
 .shirt img{width:100%;max-width:440px}
 .note{font-size:15px;color:var(--soft)}
+.reel{background:#16100d;color:#f6efdf}
+.reel video{width:100%;max-width:1180px;aspect-ratio:16/9;height:auto;display:block;margin:0 auto;border-radius:20px;border:4px solid var(--gold);background:#000}
+.reel h2{color:var(--lime)}
+.reel .lede{color:#cbbfae}
 .group{background:#16100d;color:#f6efdf;padding-top:clamp(32px,4vw,56px)}
 .group figure{margin:0 auto;max-width:1180px}
 .group img{width:100%;height:auto;display:block;border-radius:20px;border:4px solid var(--gold)}
@@ -125,6 +129,7 @@ footer.site p{margin:6px auto;max-width:40em}
 
 <nav aria-label="Main">
   <a class="brand" href="#top">ENRIQUE</a>
+  <a href="#commercial">Watch</a>
   <a href="#legend">The legend</a>
   <a href="#timeline">Timeline</a>
   <a href="#off-duty">Off duty</a>
@@ -150,6 +155,16 @@ footer.site p{margin:6px auto;max-width:40em}
   </div>
   <img class="seal" src="img/enrique-badge.png" alt="Official Enrique seal: the sombrero badge with the ENRIQUE ribbon" width="900" height="651">
 </header>
+
+<section class="band reel" id="commercial">
+  <div class="wrap">
+    <h2>The commercial</h2>
+    <p class="lede">Thirty seconds. One mustache. Turn the sound up.</p>
+    <video controls playsinline preload="metadata" poster="video/poster.jpg" width="1920" height="1080">
+      <source src="video/legend-of-enrique.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
 
 <section class="band" id="legend">
   <div class="wrap">
